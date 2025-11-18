@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_task_form_inherit_workreports" model="ir.ui.view">
+        <field name="name">project.task.form.workreports</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+    <xpath expr="//sheet/notebook" position="inside">
+
+                <page string="Work Reports">
+                    <field name="report_ids">
+
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="supervisor_id"/>
+                            <field name="date_of_work"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                        </tree>
+
+                        <form>
+                            <sheet>
+                                <group>
+                                    <field name="name" readonly="1"/>
+                                    <field name="supervisor_id"/>
+                                    <field name="date_of_work"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="description"/>
+                                </group>
+                            </sheet>
+                        </form>
+
+                    </field>
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
